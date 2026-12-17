@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargar ConnectAR</title>
+<style>
+  :root { --azul: #1d4ed8; --marino: #0f2a4f; --verde: #0f9d76; --gris: #475569; --fondo: #f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; background: var(--fondo);
+         color: #1e293b; line-height: 1.55; }
+  header { background: #fff; border-bottom: 4px solid var(--azul); padding: 18px 20px; text-align: center; }
+  header img { max-width: 260px; width: 70%; height: auto; }
+  header p { margin: 6px 0 0; color: var(--gris); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; color: var(--marino); }
+  h2 { font-size: 19px; margin: 0 0 8px; color: var(--marino); }
+  .tarjeta { background: #fff; border-radius: 16px; padding: 20px; margin-top: 16px;
+             box-shadow: 0 1px 3px rgba(15, 42, 79, .12); }
+  .boton { display: block; text-align: center; background: var(--azul); color: #fff; text-decoration: none;
+           font-weight: 600; font-size: 18px; padding: 15px 18px; border-radius: 12px; margin-top: 12px; }
+  .boton:hover { background: #1e40af; }
+  .boton.claro { background: #fff; color: var(--azul); border: 2px solid var(--azul); font-size: 16px; padding: 11px 14px; }
+  .fila { display: flex; gap: 10px; flex-wrap: wrap; }
+  .fila .boton { flex: 1 1 180px; }
+  .nota { color: var(--gris); font-size: 14px; margin: 8px 0 0; }
+  .aviso { background: #fffbeb; border-left: 5px solid #f59e0b; border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+  .solo-celular { display: none; }
+  ol { padding-left: 22px; margin: 8px 0 0; }
+  li { margin-bottom: 8px; }
+  .paso { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; }
+  .numero { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; }
+  .liga { font-family: Consolas, monospace; background: var(--fondo); padding: 8px 10px; border-radius: 8px;
+          word-break: break-all; display: block; margin-top: 8px; font-size: 15px; }
+  kbd { background: var(--fondo); border: 1px solid #cbd5e1; border-radius: 6px; padding: 1px 7px; font-family: inherit;
+        font-weight: 600; white-space: nowrap; }
+  footer { text-align: center; color: var(--gris); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="connectar.png" alt="ConnectAR">
+  <p>Conectados para servir mejor</p>
+</header>
+<main>
+  <h1>Descargar ConnectAR</h1>
+  <p class="nota">Programa de administración para iglesias: tesorería, impuestos, miembros, calendario y
+    proyección. Funciona en computadoras con <strong>Windows 10 u 11</strong> y no necesita internet para
+    trabajar.</p>
+
+  <div class="tarjeta solo-celular" id="celular">
+    <h2>Estás en un celular</h2>
+    <p>ConnectAR se instala en una <strong>computadora con Windows</strong>. Aquí puedes leer los pasos; para
+      bajarlo, abre esta misma página en la computadora:</p>
+    <span class="liga" id="liga"></span>
+    <div class="fila">
+      <a class="boton claro" id="whatsapp" href="#">Mandármela por WhatsApp</a>
+      <a class="boton claro" id="correo" href="#">Mandármela por correo</a>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>1. Baja el instalador</h2>
+    <a class="boton" id="descargar"
+       href="https://github.com/er27carlos-arch/connectar-versiones/releases/latest">Descargar ConnectAR</a>
+    <p class="nota" id="version">Siempre se baja la versión más reciente.</p>
+    <div class="aviso">
+      <strong>Si el navegador detiene la descarga</strong> («no se descarga habitualmente»):
+      <ol>
+        <li>Abre la lista de descargas del navegador (el ícono de la flecha hacia abajo, arriba a la derecha).</li>
+        <li>Pasa el ratón sobre el archivo, da clic en los <kbd>…</kbd> tres puntos y elige <kbd>Conservar</kbd>.</li>
+        <li>Si vuelve a preguntar, da clic en <kbd>Mostrar más</kbd> y luego en <kbd>Conservar de todos modos</kbd>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>2. Instálalo</h2>
+    <div class="paso"><div class="numero">1</div>
+      <div>Abre la carpeta <strong>Descargas</strong> y da doble clic en el archivo
+        <strong>ConnectAR-instalar…</strong></div></div>
+    <div class="paso"><div class="numero">2</div>
+      <div>Si aparece una ventana azul que dice <strong>«Windows protegió su PC»</strong>, da clic en
+        <kbd>Más información</kbd> y después en <kbd>Ejecutar de todas formas</kbd>.</div></div>
+    <div class="paso"><div class="numero">3</div>
+      <div>Sigue el instalador: <kbd>Siguiente</kbd> hasta <kbd>Finalizar</kbd>. No hay que cambiar nada.</div></div>
+    <div class="paso"><div class="numero">4</div>
+      <div>Abre <strong>ConnectAR</strong> con el ícono que queda en el escritorio. La primera vez te recibe una
+        pantalla de bienvenida: sigue sus pasos.</div></div>
+    <div class="aviso">
+      <strong>¿Por qué Windows muestra ese aviso?</strong> Sale con los programas nuevos que todavía no han sido
+      descargados por muchas personas. No significa que el archivo esté dañado. Baja ConnectAR solo desde esta
+      página.
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>3. Actualizaciones</h2>
+    <p>Cuando salga una versión nueva no hace falta volver aquí: dentro del programa entra a
+      <strong>Configuración → Actualizaciones</strong> y se instala sola, sin perder tu información.</p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>¿Dudas?</h2>
+    <p>Dentro del programa, el botón <kbd>?</kbd> de arriba abre el <strong>manual de uso</strong> con imágenes
+      de cada pantalla.</p>
+  </div>
+
+  <footer>ConnectAR · Conectados para servir mejor</footer>
+</main>
+<script>
+  // La versión más reciente y su instalador (si no se puede consultar, el botón lleva a la lista de versiones)
+  fetch("https://api.github.com/repos/er27carlos-arch/connectar-versiones/releases/latest")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d) return;
+      const exe = (d.assets || []).find(a => a.name.toLowerCase().endsWith(".exe"));
+      if (!exe) return;
+      document.getElementById("descargar").href = exe.browser_download_url;
+      const megas = Math.round(exe.size / 1048576);
+      document.getElementById("version").textContent =
+        "Versión " + d.tag_name.replace(/^v/, "") + " · " + megas + " MB · archivo " + exe.name;
+    })
+    .catch(() => {});
+  // En celular: avisar que se instala en computadora y ofrecer mandarse la liga
+  const aqui = location.href.split("#")[0].split("?")[0];
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+    document.getElementById("celular").style.display = "block";
+    document.getElementById("liga").textContent = aqui.replace(/^https?:\/\//, "");
+    const texto = "Descargar ConnectAR (ábrelo en la computadora): " + aqui;
+    document.getElementById("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(texto);
+    document.getElementById("correo").href =
+      "mailto:?subject=" + encodeURIComponent("Descargar ConnectAR") + "&body=" + encodeURIComponent(texto);
+  }
+</script>
+</body>
+</html>
