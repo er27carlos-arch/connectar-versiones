@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Descargas de ConnectAR</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; background: #f1f5f9;
+         color: #1e293b; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; color: #0f2a4f; margin: 0 0 4px; }
+  .nota { color: #475569; font-size: 14px; margin: 4px 0 0; }
+  .total { background: #1d4ed8; color: #fff; border-radius: 16px; padding: 18px 20px; margin-top: 18px; }
+  .total b { display: block; font-size: 40px; line-height: 1.1; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden;
+          margin-top: 16px; box-shadow: 0 1px 3px rgba(15, 42, 79, .12); }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+  th { background: #e0e7ff; color: #0f2a4f; font-size: 14px; }
+  td.n, th.n { text-align: right; }
+  tr:last-child td { border-bottom: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Descargas de ConnectAR</h1>
+  <p class="nota">Cuántas veces se ha bajado el instalador de cada versión. Cuenta las descargas desde la
+    página y también las actualizaciones que hace el programa.</p>
+  <div class="total">Total de descargas<b id="total">…</b><span id="fecha"></span></div>
+  <table>
+    <thead><tr><th>Versión</th><th>Publicada</th><th class="n">Descargas</th></tr></thead>
+    <tbody id="filas"><tr><td colspan="3">Cargando…</td></tr></tbody>
+  </table>
+</main>
+<script>
+  const filas = document.getElementById("filas");
+  fetch("https://api.github.com/repos/er27carlos-arch/connectar-versiones/releases?per_page=100")
+    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+    .then(versiones => {
+      let total = 0;
+      filas.innerHTML = "";
+      for (const v of versiones) {
+        const exe = (v.assets || []).find(a => a.name.toLowerCase().endsWith(".exe"));
+        const n = exe ? exe.download_count : 0;
+        total += n;
+        const tr = document.createElement("tr");
+        const fecha = new Date(v.published_at).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+        for (const [texto, clase] of [[v.tag_name.replace(/^v/, ""), ""], [fecha, ""], [n.toLocaleString("es-MX"), "n"]]) {
+          const td = document.createElement("td");
+          td.textContent = texto;
+          if (clase) td.className = clase;
+          tr.appendChild(td);
+        }
+        filas.appendChild(tr);
+      }
+      document.getElementById("total").textContent = total.toLocaleString("es-MX");
+      document.getElementById("fecha").textContent = "Consultado el " + new Date().toLocaleString("es-MX");
+    })
+    .catch(() => { filas.innerHTML = "<tr><td colspan='3'>No se pudo consultar GitHub. Intenta en unos minutos.</td></tr>"; });
+</script>
+</body>
+</html>
